@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Saloni Sinha, Data Analyst. SQL, Python, Excel, Power BI and Tableau. Market research, competitor analysis, dashboards and business insights for international clients." />
+<link rel="icon" href="data:," />
+<title>Saloni Sinha · Data Analyst Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f6f8f7;
+    --surface:#ffffff;
+    --surface-2:#eef4f1;
+    --ink:#0d1d20;
+    --ink-soft:#33474b;
+    --muted:#64787c;
+    --teal:#0a6e5f;
+    --teal-deep:#074f44;
+    --teal-soft:#d8ebe4;
+    --amber:#d98a1f;
+    --amber-soft:#fbeed6;
+    --line:rgba(13,29,32,.13);
+    --header-bg:rgba(246,248,247,.92);
+    --shadow:0 18px 44px rgba(10,60,52,.10);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b1416;
+      --surface:#121f22;
+      --surface-2:#17282c;
+      --ink:#eef5f3;
+      --ink-soft:#c3d4d1;
+      --muted:#93a8a5;
+      --teal:#3ec9ae;
+      --teal-deep:#8fe3cf;
+      --teal-soft:#173b34;
+      --amber:#f0b45c;
+      --amber-soft:#3a2d16;
+      --line:rgba(238,245,243,.14);
+      --header-bg:rgba(11,20,22,.92);
+      --shadow:0 18px 44px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none !important;animation:none !important}
+  }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:var(--teal);color:#fff}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer;min-height:2.5rem}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:"Sora",system-ui,sans-serif;letter-spacing:-.025em;line-height:1.08;margin:0}
+  h2{font-size:clamp(2rem,4.6vw,3.1rem);font-weight:800}
+  section{padding:84px 0}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  .section-head{max-width:44rem;margin-bottom:40px}
+  .section-head p{color:var(--ink-soft);margin:14px 0 0;font-size:1.08rem}
+  .label{
+    font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 14px;
+  }
+
+  /* header */
+  header{
+    position:sticky;top:0;z-index:50;background:var(--header-bg);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+  .brand{font-family:"Sora",sans-serif;font-weight:800;letter-spacing:-.02em;font-size:1.08rem;text-decoration:none;padding:10px 0}
+  .brand span{color:var(--teal)}
+  nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+  nav a{text-decoration:none;font-size:.95rem;font-weight:600;color:var(--ink-soft);padding:10px 12px;border-radius:999px;display:inline-block}
+  nav a:hover{background:var(--surface-2);color:var(--ink)}
+  .nav-cta{
+    background:var(--teal);color:#fff !important;padding:10px 18px !important;
+  }
+  @media (prefers-color-scheme: dark){ .nav-cta{color:#06231d !important} }
+  .nav-cta:hover{background:var(--teal-deep) !important}
+
+  /* hero */
+  .hero{padding:72px 0 0;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
+  .hero .name{font-family:"Sora",sans-serif;font-weight:800;font-size:1.3rem;letter-spacing:-.02em;margin:0;color:var(--teal)}
+  .hero .role{color:var(--muted);margin:4px 0 30px;font-weight:600}
+  .hero h1{font-size:clamp(2.7rem,6vw,4.6rem);font-weight:800}
+  .hero h1 em{font-style:normal;color:var(--teal)}
+  .hero .sub{font-size:1.18rem;color:var(--ink-soft);max-width:34rem;margin:26px 0 0}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;
+    padding:14px 26px;border-radius:999px;border:1.5px solid transparent;font-size:1rem;min-height:52px;
+    transition:background .18s ease,border-color .18s ease;
+  }
+  .btn-primary{background:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-primary{color:#06231d} }
+  .btn-primary:hover{background:var(--teal-deep)}
+  .btn-ghost{border-color:var(--line);color:var(--ink);background:var(--surface)}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+
+  .hero-visual{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:26px;
+  }
+  .hero-visual .hv-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+  .hv-title{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .hv-badge{background:var(--amber-soft);color:var(--amber);font-weight:700;font-size:.8rem;padding:4px 12px;border-radius:999px;white-space:nowrap}
+  .hero-visual svg{width:100%;height:auto;display:block}
+  .hv-rows{margin-top:20px;border-top:1px solid var(--line)}
+  .hv-row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .hv-row:last-child{border-bottom:none;padding-bottom:2px}
+  .hv-row dt{color:var(--muted);font-weight:600}
+  .hv-row dd{margin:0;font-weight:700;text-align:right}
+
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:64px 0 0;
+  }
+  .stat{background:var(--surface);padding:26px 24px}
+  .stat .num{font-family:"Sora",sans-serif;font-size:2.1rem;font-weight:800;letter-spacing:-.03em;color:var(--teal);line-height:1}
+  .stat .cap{color:var(--ink-soft);font-size:.95rem;margin-top:8px;line-height:1.45}
+
+  /* work */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+  .filter-btn{
+    border:1.5px solid var(--line);background:var(--surface);color:var(--ink-soft);
+    font-weight:700;font-size:.95rem;padding:10px 20px;border-radius:999px;min-height:44px;
+    transition:all .18s ease;
+  }
+  .filter-btn:hover{border-color:var(--teal);color:var(--teal)}
+  .filter-btn[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){ .filter-btn[aria-pressed="true"]{color:#06231d} }
+
+  .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px;display:flex;flex-direction:column;transition:border-color .18s ease,box-shadow .18s ease;
+  }
+  .card:hover{border-color:var(--teal);box-shadow:var(--shadow)}
+  .card[hidden]{display:none}
+  .card .tag{
+    align-self:flex-start;font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:600;
+    letter-spacing:.1em;text-transform:uppercase;background:var(--teal-soft);color:var(--teal-deep);
+    padding:5px 12px;border-radius:999px;margin-bottom:18px;
+  }
+  .card h3{font-size:1.45rem;font-weight:700}
+  .card .summary{color:var(--ink-soft);margin:12px 0 0}
+  .card .metric{
+    margin:22px 0 0;background:var(--surface-2);border-radius:14px;padding:18px 20px;
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+  }
+  .card .metric .big{font-family:"Sora",sans-serif;font-size:1.9rem;font-weight:800;color:var(--teal);letter-spacing:-.03em;line-height:1}
+  .card .metric .small{color:var(--ink-soft);font-size:.94rem;line-height:1.45;flex:1;min-width:10rem}
+  .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+  .tool{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;border:1px solid var(--line);border-radius:8px;padding:5px 10px;color:var(--ink-soft)}
+  .detail{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+  .detail h4{font-family:"IBM Plex Mono",monospace;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  .detail p{margin:0 0 16px;color:var(--ink-soft);font-size:.98rem}
+  .detail p:last-child{margin-bottom:0}
+  .toggle-btn{
+    margin-top:22px;align-self:flex-start;background:none;border:none;padding:10px 0;
+    color:var(--teal);font-weight:700;font-size:.98rem;display:inline-flex;align-items:center;gap:8px;
+  }
+  .toggle-btn .chev{transition:transform .2s ease;display:inline-block}
+  .toggle-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+
+  /* process */
+  .process{background:var(--surface-2)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px}
+  .step .n{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--amber);font-size:.95rem}
+  .step h3{font-size:1.22rem;font-weight:700;margin-top:12px}
+  .step p{color:var(--ink-soft);margin:10px 0 0;font-size:.98rem}
+
+  /* skills */
+  .skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  .skill-group{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .skill-group h3{font-size:1.15rem;font-weight:700;margin-bottom:16px}
+  .skill-list{display:flex;flex-wrap:wrap;gap:8px}
+  .skill-chip{
+    border:1.5px solid var(--line);background:var(--bg);color:var(--ink);
+    font-weight:600;font-size:.95rem;padding:10px 16px;border-radius:999px;min-height:44px;
+    transition:all .18s ease;
+  }
+  .skill-chip:hover{border-color:var(--teal);color:var(--teal)}
+  .skill-chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){ .skill-chip[aria-pressed="true"]{color:#06231d} }
+  .skill-detail{
+    background:var(--teal-deep);color:#eaf6f1;border-radius:var(--radius);padding:32px;
+    position:sticky;top:96px;
+  }
+  @media (prefers-color-scheme: dark){ .skill-detail{background:var(--teal-soft);color:var(--ink)} }
+  .skill-detail .sd-label{font-family:"IBM Plex Mono",monospace;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin:0 0 10px}
+  .skill-detail h3{font-size:1.7rem;font-weight:800}
+  .skill-detail p{margin:14px 0 0;opacity:.92}
+  .skill-detail .sd-exp{margin-top:20px;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.9rem}
+
+  /* experience */
+  .timeline{border-top:1px solid var(--line)}
+  .job{display:grid;grid-template-columns:220px 1fr;gap:32px;padding:32px 0;border-bottom:1px solid var(--line)}
+  .job .when{font-family:"IBM Plex Mono",monospace;font-size:.88rem;color:var(--muted);font-weight:600;padding-top:4px}
+  .job h3{font-size:1.35rem;font-weight:700}
+  .job .org{color:var(--teal);font-weight:700;margin:4px 0 0}
+  .job ul{margin:14px 0 0;padding-left:20px;color:var(--ink-soft)}
+  .job li{margin-bottom:6px}
+  .job li::marker{color:var(--teal)}
+
+  /* education + strategy fit */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  .panel h3{font-size:1.3rem;font-weight:700;margin-bottom:18px}
+  .edu{padding:16px 0;border-bottom:1px solid var(--line)}
+  .edu:first-of-type{padding-top:0}
+  .edu:last-child{border-bottom:none;padding-bottom:0}
+  .edu .school{font-weight:700}
+  .edu .degree{color:var(--ink-soft);font-size:.97rem;margin-top:2px}
+  .edu .years{font-family:"IBM Plex Mono",monospace;font-size:.84rem;color:var(--muted);margin-top:4px}
+  .fit-list{list-style:none;margin:0;padding:0}
+  .fit-list li{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);color:var(--ink-soft)}
+  .fit-list li:last-child{border-bottom:none;padding-bottom:0}
+  .fit-list li:first-child{padding-top:0}
+  .fit-list .tick{color:var(--teal);font-weight:800;flex-shrink:0}
+  .fit-list strong{color:var(--ink)}
+
+  /* contact */
+  .contact{background:var(--teal-deep);color:#eaf6f1;border-radius:28px;padding:56px;margin-bottom:84px}
+  @media (prefers-color-scheme: dark){ .contact{background:var(--teal-soft);color:var(--ink)} }
+  .contact h2{max-width:36rem}
+  .contact p{opacity:.9;max-width:36rem;margin:16px 0 0;font-size:1.08rem}
+  .contact .cta-row{margin-top:32px}
+  .btn-light{background:#fff;color:var(--teal-deep)}
+  .btn-light:hover{background:var(--amber-soft)}
+  @media (prefers-color-scheme: dark){ .btn-light{background:var(--teal);color:#06231d} }
+  .btn-outline-light{border-color:rgba(255,255,255,.45);color:#fff;background:transparent}
+  .btn-outline-light:hover{border-color:#fff;color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-outline-light{border-color:var(--line);color:var(--ink)} }
+  .copy-note{font-family:"IBM Plex Mono",monospace;font-size:.88rem;margin-top:18px;opacity:.85;min-height:1.4em}
+
+  footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);font-size:.94rem}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{font-weight:600;padding:8px 0;display:inline-block}
+
+  @media (max-width:900px){
+    section{padding:60px 0}
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .stats{grid-template-columns:1fr 1fr}
+    .work-grid,.skills-grid,.two-col{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .skill-detail{position:static}
+    .job{grid-template-columns:1fr;gap:8px}
+    .contact{padding:38px 28px;margin-bottom:60px}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 18px}
+    .steps{grid-template-columns:1fr}
+    .stat{padding:20px 18px}
+    .card,.panel,.skill-group{padding:24px 20px}
+    nav a{padding:10px 9px;font-size:.9rem}
+    .brand{font-size:1rem}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">Saloni Sinha <span>· Data Analyst</span></a>
+    <nav aria-label="Portfolio sections">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a class="nav-cta" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="name">Saloni Sinha</p>
+          <p class="role">Data Analyst · Open to roles across India and remote</p>
+          <h1>I turn messy business data into <em>decisions teams can act on.</em></h1>
+          <p class="sub">Two years of data analysis, reporting and business insights for international clients at Kantar. Strong in SQL, Python, Excel, Power BI and Tableau, with hands-on market research, competitor analysis and dashboard work.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#work">See my work</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/salonisinha23" target="_blank" rel="noopener">LinkedIn profile</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Summary of profile">
+          <div class="hv-top">
+            <span class="hv-title">Profile at a glance</span>
+            <span class="hv-badge">Open to Data Analyst roles</span>
+          </div>
+          <svg viewBox="0 0 420 150" role="img" aria-label="Decorative bar chart motif">
+            <line x1="0" y1="140" x2="420" y2="140" stroke="var(--line)" stroke-width="1.5"/>
+            <line x1="0" y1="95" x2="420" y2="95" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 5"/>
+            <line x1="0" y1="50" x2="420" y2="50" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 5"/>
+            <rect x="18"  y="92" width="38" height="48" rx="6" fill="var(--teal-soft)"/>
+            <rect x="76"  y="74" width="38" height="66" rx="6" fill="var(--teal)" opacity=".45"/>
+            <rect x="134" y="84" width="38" height="56" rx="6" fill="var(--teal-soft)"/>
+            <rect x="192" y="54" width="38" height="86" rx="6" fill="var(--teal)" opacity=".7"/>
+            <rect x="250" y="64" width="38" height="76" rx="6" fill="var(--teal-soft)"/>
+            <rect x="308" y="34" width="38" height="106" rx="6" fill="var(--teal)"/>
+            <rect x="366" y="18" width="38" height="122" rx="6" fill="var(--amber)"/>
+            <polyline points="37,84 95,66 153,76 211,46 269,56 327,27 385,11" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/>
+          </svg>
+          <dl class="hv-rows">
+            <div class="hv-row"><dt>Current role</dt><dd>Data Analyst, Kantar</dd></div>
+            <div class="hv-row"><dt>Core tools</dt><dd>SQL · Python · Power BI · Tableau · Excel</dd></div>
+            <div class="hv-row"><dt>Focus areas</dt><dd>Market research · Dashboards · Insights</dd></div>
+            <div class="hv-row"><dt>Clients</dt><dd>International, mobile and web products</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="num">2 yrs</div>
+          <div class="cap">Data analysis, reporting and business insights experience</div>
+        </div>
+        <div class="stat">
+          <div class="num">9</div>
+          <div class="cap">Amazon workstreams delivered in two months: research, benchmarking and gap study</div>
+        </div>
+        <div class="stat">
+          <div class="num">~90%</div>
+          <div class="cap">Cut in time, effort and cost from a Python tool I built for a manual process</div>
+        </div>
+        <div class="stat">
+          <div class="num">5</div>
+          <div class="cap">Core tools used daily: SQL, Python, Excel, Power BI and Tableau</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Selected work</p>
+        <h2>Work that changed a decision, not just a chart.</h2>
+        <p>Four pieces of work from my time at Kantar. Tap a card to see how I approached it and what came out of it.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter work by type">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All work</button>
+        <button class="filter-btn" type="button" data-filter="research" aria-pressed="false">Research</button>
+        <button class="filter-btn" type="button" data-filter="automation" aria-pressed="false">Automation</button>
+        <button class="filter-btn" type="button" data-filter="reporting" aria-pressed="false">Reporting</button>
+        <button class="filter-btn" type="button" data-filter="analysis" aria-pressed="false">Analysis</button>
+      </div>
+
+      <div class="work-grid" id="workGrid">
+
+        <article class="card" data-category="research">
+          <span class="tag">Market research · Kantar</span>
+          <h3>Nine workstreams for Amazon in two months</h3>
+          <p class="summary">Market research, competitor benchmarking and gap study across nine parallel workstreams for Amazon, delivered inside a two month window.</p>
+          <div class="metric">
+            <span class="big">9 in 2</span>
+            <span class="small">Nine workstreams completed in two months, without dropping quality on any of them.</span>
+          </div>
+          <div class="tools">
+            <span class="tool">Market research</span><span class="tool">Competitor benchmarking</span><span class="tool">Gap analysis</span><span class="tool">Excel</span>
+          </div>
+          <div class="detail" hidden>
+            <h4>Approach</h4>
+            <p>I broke each workstream into the same repeatable structure: define the question, gather competitor and market data, benchmark against the client position, then call out the gaps that mattered most. A shared structure meant findings stayed comparable across all nine streams.</p>
+            <h4>Outcome</h4>
+            <p>All nine workstreams landed on time with clear, presentation ready findings the client team could act on, instead of nine disconnected data dumps.</p>
+          </div>
+          <button class="toggle-btn" type="button" aria-expanded="false">How I did it <span class="chev" aria-hidden="true">▾</span></button>
+        </article>
+
+        <article class="card" data-category="automation">
+          <span class="tag">Automation · Python</span>
+          <h3>A Python tool that shrank a manual process to a tenth</h3>
+          <p class="summary">I spotted a repetitive manual process eating team time and built a Python tool to automate it end to end.</p>
+          <div class="metric">
+            <span class="big">1/10</span>
+            <span class="small">The process now takes about one tenth of the earlier time, effort and cost.</span>
+          </div>
+          <div class="tools">
+            <span class="tool">Python</span><span class="tool">Process automation</span><span class="tool">Data cleaning</span>
+          </div>
+          <div class="detail" hidden>
+            <h4>Approach</h4>
+            <p>I first mapped every manual step and where errors crept in, then automated the collection, cleaning and structuring in Python, keeping a quality check in the loop so speed did not cost accuracy.</p>
+            <h4>Outcome</h4>
+            <p>What used to be slow, manual and error prone now runs in about a tenth of the time, effort and cost, freeing the team for actual analysis.</p>
+          </div>
+          <button class="toggle-btn" type="button" aria-expanded="false">How I did it <span class="chev" aria-hidden="true">▾</span></button>
+        </article>
+
+        <article class="card" data-category="reporting">
+          <span class="tag">Dashboards · Reporting</span>
+          <h3>MIS reports and dashboards leadership actually uses</h3>
+          <p class="summary">Recurring MIS reports and dashboards in Excel, Power BI and Tableau that support leadership decisions for international clients.</p>
+          <div class="metric">
+            <span class="big">3 tools</span>
+            <span class="small">Excel, Power BI and Tableau, matched to the audience and the decision each report supports.</span>
+          </div>
+          <div class="tools">
+            <span class="tool">Power BI</span><span class="tool">Tableau</span><span class="tool">Excel</span><span class="tool">MIS reporting</span>
+          </div>
+          <div class="detail" hidden>
+            <h4>Approach</h4>
+            <p>Before building anything, I ask what decision the report has to support and which numbers matter most. Then I design the view so the answer is visible in seconds, with detail available underneath for anyone who wants to dig.</p>
+            <h4>Outcome</h4>
+            <p>Clean, dependable reporting that managers can read quickly and trust, instead of raw exports they have to interpret themselves.</p>
+          </div>
+          <button class="toggle-btn" type="button" aria-expanded="false">How I did it <span class="chev" aria-hidden="true">▾</span></button>
+        </article>
+
+        <article class="card" data-category="analysis">
+          <span class="tag">Analysis · SQL and Python</span>
+          <h3>Finding the pattern behind the business question</h3>
+          <p class="summary">Collecting, structuring and analysing business data for international clients across mobile and web products, using SQL and Python.</p>
+          <div class="metric">
+            <span class="big">2 yrs</span>
+            <span class="small">Of SQL and Python work: cleaning data, checking quality and finding patterns that answer real questions.</span>
+          </div>
+          <div class="tools">
+            <span class="tool">SQL</span><span class="tool">Python</span><span class="tool">Data quality</span><span class="tool">Business insights</span>
+          </div>
+          <div class="detail" hidden>
+            <h4>Approach</h4>
+            <p>I start from the business question, not the dataset. Then I clean and structure the data, run quality checks so the numbers can be trusted, and look for the patterns that explain what is happening and why.</p>
+            <h4>Outcome</h4>
+            <p>Clear recommendations presented to business teams, grounded in checked data rather than gut feel.</p>
+          </div>
+          <button class="toggle-btn" type="button" aria-expanded="false">How I did it <span class="chev" aria-hidden="true">▾</span></button>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">How I work</p>
+        <h2>Question first. Chart last.</h2>
+        <p>The same four steps sit behind every piece of work above, whether it is a dashboard, a benchmark or an automation.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="n">01</div>
+          <h3>Define the decision</h3>
+          <p>I ask what decision the team needs to make, which numbers matter most, and how the final output should look before I touch any data.</p>
+        </div>
+        <div class="step">
+          <div class="n">02</div>
+          <h3>Clean and check</h3>
+          <p>SQL and Python to collect, structure and clean the data, with quality checks so every number that follows can be trusted.</p>
+        </div>
+        <div class="step">
+          <div class="n">03</div>
+          <h3>Analyse for patterns</h3>
+          <p>Benchmarks, gap studies and trend analysis that explain what is happening, why, and where the opportunity sits.</p>
+        </div>
+        <div class="step">
+          <div class="n">04</div>
+          <h3>Present the recommendation</h3>
+          <p>Dashboards and reports in Power BI, Tableau or Excel that a manager can read in seconds and act on with confidence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Skills</p>
+        <h2>Tap a skill to see how I use it.</h2>
+      </div>
+      <div class="skills-grid">
+        <div>
+          <div class="skill-group" style="margin-bottom:22px">
+            <h3>Analysis</h3>
+            <div class="skill-list" role="group" aria-label="Analysis skills">
+              <button class="skill-chip" type="button" data-skill="sql" aria-pressed="true">SQL</button>
+              <button class="skill-chip" type="button" data-skill="python" aria-pressed="false">Python</button>
+              <button class="skill-chip" type="button" data-skill="excel" aria-pressed="false">Excel</button>
+              <button class="skill-chip" type="button" data-skill="cleaning" aria-pressed="false">Data cleaning</button>
+            </div>
+          </div>
+          <div class="skill-group" style="margin-bottom:22px">
+            <h3>Visualisation and reporting</h3>
+            <div class="skill-list" role="group" aria-label="Visualisation skills">
+              <button class="skill-chip" type="button" data-skill="powerbi" aria-pressed="false">Power BI</button>
+              <button class="skill-chip" type="button" data-skill="tableau" aria-pressed="false">Tableau</button>
+              <button class="skill-chip" type="button" data-skill="dashboards" aria-pressed="false">Dashboards</button>
+              <button class="skill-chip" type="button" data-skill="mis" aria-pressed="false">MIS reporting</button>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>Business and research</h3>
+            <div class="skill-list" role="group" aria-label="Business skills">
+              <button class="skill-chip" type="button" data-skill="research" aria-pressed="false">Market research</button>
+              <button class="skill-chip" type="button" data-skill="competitor" aria-pressed="false">Competitor analysis</button>
+              <button class="skill-chip" type="button" data-skill="requirements" aria-pressed="false">Requirement gathering</button>
+              <button class="skill-chip" type="button" data-skill="stakeholders" aria-pressed="false">Stakeholder management</button>
+              <button class="skill-chip" type="button" data-skill="agile" aria-pressed="false">Agile delivery · Jira</button>
+            </div>
+          </div>
+        </div>
+        <aside class="skill-detail" aria-live="polite">
+          <p class="sd-label">How I use it</p>
+          <h3 id="sdTitle">SQL</h3>
+          <p id="sdBody">Pulling, joining and structuring business data so analysis starts from a clean, trustworthy base. I use SQL daily at Kantar to answer questions across mobile and web product data for international clients.</p>
+          <p class="sd-exp" id="sdExp">2 years of hands-on experience</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Experience</p>
+        <h2>Where the work happened.</h2>
+      </div>
+      <div class="timeline">
+        <div class="job">
+          <div class="when">Apr 2025 to present</div>
+          <div>
+            <h3>Data Analyst</h3>
+            <p class="org">Kantar</p>
+            <ul>
+              <li>Collected, structured and analysed business data for international clients across mobile and web products.</li>
+              <li>Prepared MIS reports and dashboards using Excel, Power BI and Tableau to support leadership decisions.</li>
+              <li>Used SQL and Python to clean data, check quality and find patterns that answered business questions.</li>
+              <li>Ran market research, competitor benchmarking and gap study, including nine workstreams for Amazon in two months.</li>
+              <li>Built a Python tool that reduced a manual process to about one tenth of the earlier time, effort and cost.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job">
+          <div class="when">Jun 2024 to Jul 2024</div>
+          <div>
+            <h3>Shadow Module Fellow</h3>
+            <p class="org">HCL Software, India</p>
+            <ul>
+              <li>Helped manage accounts for six large business software clients.</li>
+              <li>Prepared presentations and client research for planning.</li>
+              <li>Studied data from twenty five finance and technology events to find useful patterns.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job">
+          <div class="when">Feb 2024 to Jun 2024</div>
+          <div>
+            <h3>Project Management Fellow</h3>
+            <p class="org">Foruppo, India</p>
+            <ul>
+              <li>Managed documents for more than twenty projects and ran weekly meetings with different teams.</li>
+              <li>Found gaps in the way work was done and improved planning and tracking with Jira and Confluence.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job">
+          <div class="when">Mar 2024 to Jun 2024</div>
+          <div>
+            <h3>General Management Intern</h3>
+            <p class="org">Adore, India</p>
+            <ul>
+              <li>Ran more than fifteen sessions with users and used their feedback to improve the product and help teams work better together.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION + FIT -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="two-col">
+        <div class="panel">
+          <h3>Education</h3>
+          <div class="edu">
+            <div class="school">Indian Institute of Management Kozhikode</div>
+            <div class="degree">Executive Post Graduate Programme in Management</div>
+            <div class="years">2026 to 2028, expected</div>
+          </div>
+          <div class="edu">
+            <div class="school">The Vedica Scholars Programme for Women, New Delhi</div>
+            <div class="degree">Post Graduate Programme in Management Practice and Leadership</div>
+            <div class="years">2023 to 2025</div>
+          </div>
+          <div class="edu">
+            <div class="school">J.C. Bose University of Science and Technology, YMCA, Faridabad</div>
+            <div class="degree">Bachelor of Technology in Mechanical Engineering · Score 8.79 out of 10</div>
+            <div class="years">2018 to 2022</div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>What I bring to a strategy team</h3>
+          <ul class="fit-list">
+            <li><span class="tick" aria-hidden="true">✓</span><span><strong>Research that ends in a recommendation.</strong> Market research, competitor benchmarking and gap studies framed around the decision, not the dataset.</span></li>
+            <li><span class="tick" aria-hidden="true">✓</span><span><strong>Speed without sloppiness.</strong> Nine parallel workstreams in two months, and automation that cuts manual work to a tenth.</span></li>
+            <li><span class="tick" aria-hidden="true">✓</span><span><strong>Numbers leadership can read.</strong> Dashboards and MIS reporting in Power BI, Tableau and Excel, designed for quick, confident decisions.</span></li>
+            <li><span class="tick" aria-hidden="true">✓</span><span><strong>International client experience.</strong> Analysis across mobile and web products, presented clearly to business teams.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="wrap" id="contact">
+    <div class="contact">
+      <h2>Let us talk about your next data problem.</h2>
+      <p>I am looking for Data Analyst roles where research, dashboards and clear recommendations drive real business decisions. Open to Data Analyst roles across India and to remote roles.</p>
+      <div class="cta-row">
+        <a class="btn btn-light" href="mailto:its.saloni.sinha@gmail.com?subject=Data%20Analyst%20role%20for%20Saloni%20Sinha">Email me</a>
+        <button class="btn btn-outline-light" type="button" id="copyEmail">Copy email address</button>
+        <a class="btn btn-outline-light" href="https://www.linkedin.com/in/salonisinha23" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p class="copy-note" id="copyNote" aria-live="polite">its.saloni.sinha@gmail.com</p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Saloni Sinha · Data Analyst portfolio</span>
+    <span>
+      <a href="mailto:its.saloni.sinha@gmail.com">its.saloni.sinha@gmail.com</a>
+      &nbsp;·&nbsp;
+      <a href="https://www.linkedin.com/in/salonisinha23" target="_blank" rel="noopener">linkedin.com/in/salonisinha23</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Work filters */
+  var filterBtns = document.querySelectorAll(".filter-btn");
+  var cards = document.querySelectorAll("#workGrid .card");
+  filterBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      filterBtns.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      var f = btn.getAttribute("data-filter");
+      cards.forEach(function(card){
+        card.hidden = !(f === "all" || card.getAttribute("data-category") === f);
+      });
+    });
+  });
+
+  /* Card detail toggles */
+  document.querySelectorAll(".toggle-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var detail = btn.parentElement.querySelector(".detail");
+      var open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!open));
+      detail.hidden = open;
+      btn.firstChild.textContent = open ? "How I did it " : "Hide details ";
+    });
+  });
+
+  /* Skill explorer */
+  var skills = {
+    sql:        { title:"SQL", body:"Pulling, joining and structuring business data so analysis starts from a clean, trustworthy base. I use SQL daily at Kantar to answer questions across mobile and web product data for international clients.", exp:"2 years of hands-on experience" },
+    python:     { title:"Python", body:"Cleaning data, checking quality, finding patterns and automating repetitive work. My Python tool cut a manual process to about one tenth of its earlier time, effort and cost.", exp:"2 years of hands-on experience" },
+    excel:      { title:"Excel", body:"The workhorse for MIS reporting, quick analysis and client ready summaries. I build structured, dependable Excel reports that managers can read and trust.", exp:"2 years of hands-on experience" },
+    cleaning:   { title:"Data cleaning", body:"Structuring messy business data and running quality checks before any analysis, so the patterns I report are real and the numbers hold up in the room.", exp:"Core part of my daily work at Kantar" },
+    powerbi:    { title:"Power BI", body:"Dashboards that put the decision first: the headline number visible in seconds, with drill down detail underneath for anyone who wants it.", exp:"2 years of hands-on experience" },
+    tableau:    { title:"Tableau", body:"Visual analysis and dashboards for international clients, designed so leadership can see what changed, why it matters and what to do next.", exp:"2 years of hands-on experience" },
+    dashboards: { title:"Dashboards", body:"I design dashboards around the decision they support, not around the data that happens to be available. Fewer charts, clearer answers.", exp:"Excel, Power BI and Tableau" },
+    mis:        { title:"MIS reporting", body:"Recurring management reports that arrive clean, consistent and on time, supporting leadership decisions week after week.", exp:"Regular reporting for international clients" },
+    research:   { title:"Market research", body:"Structured research that ends in a recommendation. Includes nine workstreams for Amazon in two months, covering benchmarking and gap study.", exp:"Nine workstreams in two months" },
+    competitor: { title:"Competitor analysis", body:"Benchmarking competitors against the client position and calling out the gaps that matter most, with evidence behind every claim.", exp:"Benchmarking and gap studies at Kantar" },
+    requirements:{ title:"Requirement gathering", body:"Asking what decision the team needs to make, which numbers matter most and how the output should look, before starting the analysis.", exp:"With business and client teams" },
+    stakeholders:{ title:"Stakeholder management", body:"Presenting clear recommendations to business teams and leadership, and keeping international clients aligned on what the data says.", exp:"International clients, mobile and web products" },
+    agile:      { title:"Agile delivery · Jira", body:"Planning and tracking work in Jira and Confluence, running weekly cross team meetings and keeping parallel workstreams on schedule.", exp:"Jira and Confluence, weekly team cadence" }
+  };
+  var chips = document.querySelectorAll(".skill-chip");
+  var sdTitle = document.getElementById("sdTitle");
+  var sdBody = document.getElementById("sdBody");
+  var sdExp = document.getElementById("sdExp");
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      chips.forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+      chip.setAttribute("aria-pressed","true");
+      var s = skills[chip.getAttribute("data-skill")];
+      if(!s) return;
+      sdTitle.textContent = s.title;
+      sdBody.textContent = s.body;
+      sdExp.textContent = s.exp;
+    });
+  });
+
+  /* Copy email */
+  var copyBtn = document.getElementById("copyEmail");
+  var copyNote = document.getElementById("copyNote");
+  copyBtn.addEventListener("click", function(){
+    var email = "its.saloni.sinha@gmail.com";
+    function done(){ copyNote.textContent = "Copied: " + email; }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = email;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ copyNote.textContent = email; }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
+})();
+</script>
+</body>
+</html>
